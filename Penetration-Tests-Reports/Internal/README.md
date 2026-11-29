@@ -42,9 +42,15 @@ On 11.11.2026, a penetration test was conducted against the "Internal" server en
 ## 2. Scope and Rules of Engagement
 
 * **Target IP:** 10.113.184.42 (internal.thm)
-* **Attacker VPN IP:** 192.168.137.57
+* **Tester VPN IP:** 192.168.137.57
 * **Scope:** External network scanning, web application testing, internal service pivoting, and local privilege escalation.
 * **Methodology:** PTES (Penetration Testing Execution Standard).
+* **Assessment Type:** Black-box (no prior credentials or internal architecture details were provided).
+* **Authorization & Environment:** Conducted in an isolated, intentionally vulnerable TryHackMe training lab environment ("Internal") authorized for educational penetration testing.
+* **Testing Window:** 11.11.2026.
+* **Constraints:** No Denial-of-Service (DoS) testing or destructive actions beyond proof-of-compromise verification (`user.txt` and `root.txt`).
+* **Data Protection & Privacy:** All accounts, credentials, and files in the target environment are synthetic lab data; no real personal data (GDPR scope) was accessed or processed.
+* **Document Classification:** TLP:CLEAR (suitable for unrestricted educational and public distribution).
 
 ## 3. Vulnerability Summary
 
@@ -68,8 +74,8 @@ nmap -sC -sV -O 10.113.184.42
 ```
 
 The scan identified two exposed services:
-* 22/tcp open ssh — OpenSSH 7.6p1 (Ubuntu)
-* 80/tcp open http — Apache httpd 2.4.29 (Ubuntu)
+* 22/tcp open ssh - OpenSSH 7.6p1 (Ubuntu)
+* 80/tcp open http - Apache httpd 2.4.29 (Ubuntu)
 
 Accessing the HTTP service on port 80 returned the default Apache2 Ubuntu installation page (see Figure 1).
 
