@@ -89,7 +89,7 @@ smb: \> get Consolehost_history.txt
 ![Figure 3](images/image3.png "Contents of Consolehost_history.txt")   
 *Figure 3. Contents of Consolehost_history.txt*
 
-The history file contained a username and password (`replication:101RepAdmin123!!`), but those credentials were invalid on the target and led nowhere.
+The history file contained a username and password (`replication:[REDACTED]`), but those credentials were invalid on the target and led nowhere.
 
 ### GitHub Investigation
 
@@ -110,7 +110,7 @@ Searching GitHub via Google dorking turned up [this](https://github.com/Enterpri
 Using `nik`'s credentials from commit `bc40c9f`, I ran `impacket-GetUserSPNs` to request a Kerberos TGS ticket for any Kerberoastable SPNs:
 
 ```shell
-impacket-GetUserSPNs LAB.ENTERPRISE.THM/nik:'ToastyBoi!' -dc-ip 10.114.163.72 -request
+impacket-GetUserSPNs LAB.ENTERPRISE.THM/nik:'[REDACTED]' -dc-ip 10.114.163.72 -request
 ```
 
 ![Figure 6](images/image6.png "Kerberoasting TGS ticket extraction using impacket-GetUserSPNs")   
@@ -125,14 +125,14 @@ john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
 ![Figure 7](images/image7.png "Cracking the Kerberos TGS ticket with John the Ripper")   
 *Figure 7. Cracking the Kerberos TGS ticket with John the Ripper*
 
-John recovered the password (`littleredbucket`) in three seconds.
+John recovered the password (`[REDACTED]`) in three seconds.
 
 ### Access via RDP
 
 With `bitbucket`'s credentials, I logged in over RDP and found `user.txt` on the Desktop:
 
 ```shell
-xfreerdp /u:bitbucket /p:'littleredbucket' /v:10.114.163.72 /dynamic-resolution /cert:ignore
+xfreerdp /u:bitbucket /p:'[REDACTED]' /v:10.114.163.72 /dynamic-resolution /cert:ignore
 ```
 
 ![Figure 8](images/image8.png "RDP session as bitbucket showing user.txt on the Desktop")   

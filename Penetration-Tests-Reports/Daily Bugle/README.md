@@ -159,8 +159,8 @@ sudo -l
 
 According to [GTFOBins](https://gtfobins.github.io/gtfobins/yum/), privileged execution of `yum` can be abused by loading a custom configuration file and Python plugin (see Figure 7).
 
-![Figure 7](images/figure7.png "GTFOBins yum sudo privilege escalation entry")   
-*Figure 7. GTFOBins yum sudo privilege escalation entry*
+![Figure 7](images/figure7.png "GTFOBins yum sudo privilege escalation entry (gtfobins.github.io)")   
+*Figure 7. GTFOBins yum sudo privilege escalation entry (Source: gtfobins.github.io)*
 
 A custom yum configuration and Python plugin were placed in a temporary directory and executed via `sudo` to spawn a root shell. This granted full administrative control over the host, confirmed by reading `/root/root.txt` (see Figure 8).
 
